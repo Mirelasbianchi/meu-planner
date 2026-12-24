@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Meu planner",
+  "short_name": "Meu planner",
+  "description": "Semana, calendário com datas católicas e metas do ano.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e4dbf5",
+  "theme_color": "#e4dbf5",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Calendário", "url": "./#calendario"},
+    {"name": "Metas", "url": "./#metas"}
+  ]
+}
