@@ -200,12 +200,12 @@ const today=()=>ymd(new Date());
 const sunday=s=>plus(s,-day(s).getDay());
 const nice=s=>{const d=day(s);return DIA[d.getDay()]+', '+d.getDate()+' de '+MES[d.getMonth()]};
 function easter(y){const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,g=(8*b+13)/25|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return ymd(new Date(y,(n/31|0)-1,n%31+1))}
-/* [data, nome, tipo, principal] conforme o calendário litúrgico usado no Brasil */
+/* [data, nome] conforme o calendário litúrgico usado no Brasil */
 const cache={};
 function feasts(y){
  if(cache[y])return cache[y];
  const out={},E=easter(y),f=md=>y+'-'+md;
- const add=(s,n,k='cat',top=0)=>(out[s]??=[]).push({n,k,top});
+ const add=(s,n,k='cat')=>(out[s]??=[]).push({n,k});
  const sunFrom=s=>plus(s,(7-day(s).getDay())%7);
  const palm=plus(E,-7),mercy=plus(E,7);
  let jose=f('03-19'),anun=f('03-25');
@@ -214,24 +214,24 @@ function feasts(y){
  const epi=sunFrom(f('01-02')),adv=plus(sunFrom(f('12-18')),-21);
  const saints=day(f('11-01')).getDay()==6?f('11-01'):sunFrom(f('11-01'));
  const fam=day(f('12-25')).getDay()?sunFrom(f('12-26')):f('12-30');
- [[f('01-01'),'Santa Maria, Mãe de Deus',1],[epi,'Epifania do Senhor',1],[plus(epi,epi>=f('01-07')?1:7),'Batismo do Senhor'],
+ [[f('01-01'),'Santa Maria, Mãe de Deus'],[epi,'Epifania do Senhor'],[plus(epi,epi>=f('01-07')?1:7),'Batismo do Senhor'],
  [f('01-20'),'São Sebastião'],[f('02-02'),'Apresentação do Senhor'],[f('02-03'),'São Brás'],[f('02-11'),'Nossa Senhora de Lourdes'],
- [plus(E,-46),'Quarta-feira de Cinzas',1],[jose,'São José',1],[palm,'Domingo de Ramos',1],[plus(E,-3),'Quinta-feira Santa',1],
- [plus(E,-2),'Sexta-feira Santa',1],[plus(E,-1),'Sábado Santo',1],[E,'Páscoa',1],[mercy,'Divina Misericórdia'],[anun,'Anunciação do Senhor',1],
+ [plus(E,-46),'Quarta-feira de Cinzas'],[jose,'São José'],[palm,'Domingo de Ramos'],[plus(E,-3),'Quinta-feira Santa'],
+ [plus(E,-2),'Sexta-feira Santa'],[plus(E,-1),'Sábado Santo'],[E,'Páscoa'],[mercy,'Divina Misericórdia'],[anun,'Anunciação do Senhor'],
  [f('04-23'),'São Jorge'],[f('05-13'),'Nossa Senhora de Fátima'],[f('05-22'),'Santa Rita de Cássia'],
- [plus(E,42),'Ascensão do Senhor',1],[plus(E,49),'Pentecostes',1],[plus(E,56),'Santíssima Trindade',1],[plus(E,60),'Corpus Christi',1],
- [plus(E,68),'Sagrado Coração de Jesus',1],[plus(E,69),'Imaculado Coração de Maria'],[f('06-13'),'Santo Antônio'],[f('06-24'),'São João Batista',1],
- [sunFrom(f('06-28')),'São Pedro e São Paulo',1],[f('07-16'),'Nossa Senhora do Carmo'],[f('07-26'),'São Joaquim e Santa Ana'],
- [f('08-06'),'Transfiguração do Senhor'],[f('08-11'),'Santa Clara'],[sunFrom(f('08-15')),'Assunção de Nossa Senhora',1],
+ [plus(E,42),'Ascensão do Senhor'],[plus(E,49),'Pentecostes'],[plus(E,56),'Santíssima Trindade'],[plus(E,60),'Corpus Christi'],
+ [plus(E,68),'Sagrado Coração de Jesus'],[plus(E,69),'Imaculado Coração de Maria'],[f('06-13'),'Santo Antônio'],[f('06-24'),'São João Batista'],
+ [sunFrom(f('06-28')),'São Pedro e São Paulo'],[f('07-16'),'Nossa Senhora do Carmo'],[f('07-26'),'São Joaquim e Santa Ana'],
+ [f('08-06'),'Transfiguração do Senhor'],[f('08-11'),'Santa Clara'],[sunFrom(f('08-15')),'Assunção de Nossa Senhora'],
  [f('09-08'),'Natividade de Nossa Senhora'],[f('09-14'),'Exaltação da Santa Cruz'],[f('09-29'),'Santos Arcanjos'],
  [f('10-01'),'Santa Teresinha'],[f('10-04'),'São Francisco de Assis'],[f('10-07'),'Nossa Senhora do Rosário'],
- [f('10-12'),'Nossa Senhora Aparecida',1],[f('10-28'),'São Judas Tadeu'],[saints,'Todos os Santos',1],[f('11-02'),'Finados',1],
- [plus(adv,-7),'Cristo Rei',1],[f('11-27'),'Nossa Senhora das Graças'],[adv,'Primeiro domingo do Advento',1],
- [f('12-08'),'Imaculada Conceição',1],[f('12-12'),'Nossa Senhora de Guadalupe'],[f('12-13'),'Santa Luzia'],
- [f('12-25'),'Natal do Senhor',1],[fam,'Sagrada Família']].forEach(([s,n,t])=>add(s,n,'cat',t));
+ [f('10-12'),'Nossa Senhora Aparecida'],[f('10-28'),'São Judas Tadeu'],[saints,'Todos os Santos'],[f('11-02'),'Finados'],
+ [plus(adv,-7),'Cristo Rei'],[f('11-27'),'Nossa Senhora das Graças'],[adv,'Primeiro domingo do Advento'],
+ [f('12-08'),'Imaculada Conceição'],[f('12-12'),'Nossa Senhora de Guadalupe'],[f('12-13'),'Santa Luzia'],
+ [f('12-25'),'Natal do Senhor'],[fam,'Sagrada Família']].forEach(([s,n])=>add(s,n));
  [['01-01','Confraternização Universal'],['04-21','Tiradentes'],['05-01','Dia do Trabalho'],['09-07','Independência do Brasil'],
- ['10-12','Feriado nacional'],['11-02','Feriado nacional'],['11-15','Proclamação da República'],['11-20','Consciência Negra'],['12-25','Feriado nacional']].forEach(([s,n])=>add(f(s),n,'nat',1));
- add(plus(E,-2),'Feriado nacional','nat',1);
+ ['10-12','Feriado nacional'],['11-02','Feriado nacional'],['11-15','Proclamação da República'],['11-20','Consciência Negra'],['12-25','Feriado nacional']].forEach(([s,n])=>add(f(s),n,'nat'));
+ add(plus(E,-2),'Feriado nacional','nat');
  return cache[y]=out;
 }
 
@@ -265,7 +265,7 @@ function buildWeek(){
 function setWeek(w){week=w;buildWeek();draw()}
 function buildCal(){
  $('months').innerHTML=MES.map((m,i)=>{const k=year+'-'+String(i+1).padStart(2,'0');
-  return `<article class="month"><div><h3>${m[0].toUpperCase()+m.slice(1)}</h3><div class="goals"><p>Metas do mês</p><ul id="mg-${k}"></ul>${addForm('ma-'+k,'mgoal','Adicionar meta',`data-month="${k}"`)}</div></div><div class="grid" id="mc-${k}"></div><ul class="dates" id="ml-${k}"></ul></article>`}).join('');
+  return `<article class="month" id="m-${k}"><div><h3>${m[0].toUpperCase()+m.slice(1)}</h3><div class="goals"><p>Metas do mês</p><ul id="mg-${k}"></ul>${addForm('ma-'+k,'mgoal','Adicionar meta',`data-month="${k}"`)}</div></div><div class="grid" id="mc-${k}"></div><ul class="dates" id="ml-${k}"></ul></article>`}).join('');
 }
 function buildGoals(){
  $('areas').innerHTML=AREAS.map(([k,n])=>`<section class="area"><h3>${n}</h3><div id="ar-${k}"></div>${addForm('ga-'+k,'goal','Adicionar meta do ano',`data-area="${k}"`)}</section>`).join('');
@@ -290,7 +290,7 @@ function drawCal(){
    const names=[...O.map(o=>o.text),...H.map(h=>h.n)];
    g+=`<button id="k-${s}" class="${c}" data-day="${s}" ${d===1?`style="grid-column:${day(s).getDay()+1}"`:''} title="${esc(names.join(' · '))}" aria-label="${esc([nice(s),...names].join(', '))}">${d}</button>`;
    const row=(cls,t)=>`<li><button data-day="${s}"><b>${d}</b><i class="dot ${cls}"></i><span>${esc(t)}</span></button></li>`;
-   l+=O.map(o=>row('own',o.text)).join('')+H.filter(h=>h.top&&h.n!=='Feriado nacional').map(h=>row(h.k,h.n)).join('');
+   l+=O.map(o=>row('own',o.text)).join('')+H.map(h=>row(h.k,h.n)).join('');
   }
   patch($('mc-'+k),g);patch($('ml-'+k),l);
  }
@@ -324,10 +324,18 @@ function route(){
  for(const a of document.querySelectorAll('.tabs a'))a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  draw();
 }
-function goDay(s,smooth=true){
+let aim=null;
+function goDay(s){
+ if(tab!=='semana'){aim=s;location.hash='semana';return}
  if(sunday(s)!==week)setWeek(sunday(s));
- if(tab!=='semana'){location.hash='semana';route()}
- requestAnimationFrame(()=>$('d-'+s)?.scrollIntoView({behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'}));
+ $('d-'+s).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+/* ao abrir uma aba: a semana no dia de hoje (ou no dia pedido), o calendário no mês atual */
+function land(){
+ const t=today(),y=+t.slice(0,4),s=aim||t;aim=null;
+ if(tab==='semana'){if(sunday(s)!==week)setWeek(sunday(s));if(s===week)scrollTo(0,0);else $('d-'+s).scrollIntoView({behavior:'auto'})}
+ else if(tab==='calendario'){if(year!==y)setYear(y);if(t.slice(5,7)==='01')scrollTo(0,0);else $('m-'+t.slice(0,7)).scrollIntoView({behavior:'auto'})}
+ else{if(year!==Math.max(2027,y))setYear(Math.max(2027,y));scrollTo(0,0)}
 }
 
 /* ---- janelas ---- */
@@ -427,9 +435,12 @@ $('prev').onclick=()=>setWeek(plus(week,-7));
 $('next').onclick=()=>setWeek(plus(week,7));
 $('now').onclick=()=>goDay(today());
 $('newEv').onclick=()=>WIN.event(null,today().startsWith(year)?today():year+'-01-01');
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+addEventListener('hashchange',()=>{route();land()});
+document.querySelector('.tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash==='#'+tab){e.preventDefault();land()}});
 let shown=today();
 setInterval(()=>{if(today()!==shown&&!document.activeElement?.matches('input')&&!dlg.open){const was=sunday(shown);shown=today();if(week===was)setWeek(sunday(shown));else draw()}},60000);
+/* app aberto de um dia para o outro: ao voltar, já mostra o dia novo */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==shown&&!dlg.open&&!document.activeElement?.matches('input')){shown=today();buildWeek();draw();land()}});
 
 /* ---- cópia de segurança ---- */
 const valid=x=>x&&/^[\w-]{1,40}$/.test(x.id)&&['task','event','mgoal','goal'].includes(x.k)&&typeof x.text==='string'
@@ -466,7 +477,10 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 for(const x of readLocal())S.set(x.id,x);
 buildWeek();buildCal();buildGoals();route();
 if(S.size)navigator.storage?.persist?.();
-if(tab==='semana'&&today()!==week)goDay(today(),false);
+history.scrollRestoration='manual';
+land();
+/* as fontes mudam a altura da página: reposiciona se a pessoa ainda não rolou */
+const at=scrollY;document.fonts?.ready.then(()=>{if(scrollY===at&&!dlg.open)land()});
 }
 </script>
 </body>
